@@ -12,13 +12,13 @@ import requests
 
 # ---- Settings: the only part you change for your own data ----------------
 
-URL = "https://api.github.com/orgs/python/repos"
-PARAMS = {"per_page": 100}
+URL = "https://disease.sh/v3/covid-19/countries"
+PARAMS = {}
 RECORDS_KEY = None                # the key that holds the list of records (None if the reply is already a list)
 
-RENAME = {"html_url": "url", "stargazers_count": "stars", "forks_count": "forks"}                       # ugly column name -> short column name
-KEEP = ["name", "description", "language", "stars", "forks", "url", "updated_at"]                         # the columns you want, e.g. ["country", "continent", "cases"]
-MUST_HAVE = ["name", "url"]                    # drop any row that is empty in these columns
+RENAME = {}                       # ugly column name -> short column name
+KEEP = [ "country", "cases", "deaths", "recovered", "active"]                         # the columns you want, e.g. ["country", "continent", "cases"]
+MUST_HAVE = ["country", "active"]                    # drop any row that is empty in these columns
 
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
@@ -46,7 +46,10 @@ def tidy_data(df):
     """Rename, keep and clean the columns."""
     df = df.rename(columns=RENAME)
     # Extra cleaning for your own data can go here (the earthquake example in Step 5 shows two lines).
-    df = df[KEEP]
+    df = df[KEEP].copy()
+    for column in ["cases", "deaths", "recovered", "active"]:
+        df[column]= pd.to_numeric(df[column], errors="coerce")
+      
     df = df.dropna(subset=MUST_HAVE)
     return df
 

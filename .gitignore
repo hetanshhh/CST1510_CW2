@@ -8,3 +8,8 @@ DATA/app.db
 DATA/users.txt
 .streamlit/secrets.toml
 practice/
+users.txt
+users2.txt
+*.db
+*.db-*
+.venv-cw2/
