@@ -13,3 +13,5 @@ users2.txt
 *.db
 *.db-*
 .venv-cw2/
+/Week 08 - Pulling Real Data/
+/Week 09 - Hashing and Auth/
