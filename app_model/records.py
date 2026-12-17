@@ -29,7 +29,7 @@ def count_records(conn):
 
 
 def _check_column(conn, column):
-    """A ? can protect a value but not a column NAME, so names are checked against the real list."""
+    """ can protect a value but not a column NAME, so names are checked against the real list."""
     if column not in get_columns(conn):
         raise ValueError(f"Unknown column: {column}")
 

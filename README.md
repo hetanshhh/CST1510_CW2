@@ -48,7 +48,7 @@ python -m venv .venv
 
 ### 4. Activate the virtual environment (Windows powershell)
 
-.\.venv\Scripts\Activate.ps1
+`.\.venv\Scripts\Activate.ps1`
 
 
 ### 5. Install the required libraries 
